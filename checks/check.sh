@@ -12,4 +12,4 @@ for name in title scenes media; do
   hd run --release -- check "$name"
   hd run --release -- still "$name" --at 2000 --out "build/$name.png"
 done
-echo "examples check out; frames in tests/skill/build/"
+echo "examples check out; frames in checks/build/"

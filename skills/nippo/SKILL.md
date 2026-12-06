@@ -108,7 +108,7 @@ fn card() -> Child $ Drawing:
 ## Examples
 
 Each is a complete project file, checked, tested and rendered against
-nippo by [`tests/skill/check.sh`](https://github.com/HerringtonDarkholme/nippo/tree/main/tests/skill) in nippo's repository. Start from the closest one.
+nippo by [`checks/check.sh`](https://github.com/HerringtonDarkholme/nippo-skill/tree/main/checks) in this skill's repository. Start from the closest one.
 
 | To | Start from |
 | --- | --- |

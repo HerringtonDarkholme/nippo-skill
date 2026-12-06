@@ -1,0 +1,46 @@
+# Checks the skill's three examples against the nippo release they're
+# written for, the way a project uses them.
+
+name: check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays: catch a new hd that breaks an example
+  workflow_dispatch:
+
+jobs:
+  examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: checks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: HerringtonDarkholme/setup-hd@v1
+        with:
+          version: v0.0.10
+      # ffmpeg for the media example's files and for encoding; Mesa's
+      # lavapipe gives the runner, which has no GPU, a Vulkan device.
+      - name: Install ffmpeg and a software Vulkan driver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg mesa-vulkan-drivers libvulkan1
+      - name: Fetch nippo and its renderer
+        run: hd fetch
+      - name: Make the media example's files
+        run: ./make-assets.sh
+      - name: Compile and test
+        run: hd check && hd test
+      - name: nippo's checks
+        run: for name in title scenes media; do hd run --release -- check "$name"; done
+      # A frame needs a GPU; lavapipe usually serves, but this only reports.
+      - name: Draw a frame of each
+        continue-on-error: true
+        run: |
+          mkdir -p build
+          for name in title scenes media; do
+            hd run --release -- still "$name" --at 2000 --out "build/$name.png"
+          done

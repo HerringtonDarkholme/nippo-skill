@@ -18,4 +18,7 @@ Http = false
 "dep.nippo.native.Output" = true
 
 [dependencies]
-nippo = { path = "../.." }
+# The nippo release the skill is written against. hd fetch also downloads
+# its prebuilt renderer for this machine. To check the skill against a
+# nippo checkout instead: nippo = { path = "../../nippo" }
+nippo = "github.com/HerringtonDarkholme/nippo@0.2.0"
